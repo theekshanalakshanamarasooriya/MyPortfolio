@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | AI Solution Developer</title>
+    <style>
+        /* Base Styles & Typography */
+        :root {
+            --primary-color: #00e5ff;
+            --secondary-color: #0a192f;
+            --text-color: #ccd6f6;
+            --bg-color: #020c1b;
+            --card-bg: #112240;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            overflow-x: hidden;
+        }
+        h1, h2, h3 { color: #e6f1ff; }
+        a { text-decoration: none; color: var(--primary-color); }
+        a:hover { text-decoration: underline; }
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: auto;
+            overflow: hidden;
+            padding: 60px 0;
+        }
+        
+        /* Sticky Navigation */
+        nav {
+            background: rgba(2, 12, 27, 0.9);
+            padding: 15px 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        nav a { color: var(--text-color); margin: 0 15px; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9em; transition: color 0.3s; }
+        nav a:hover { color: var(--primary-color); text-decoration: none; }
+        
+        /* Creative Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); box-shadow: 0 5px 15px rgba(0,229,255,0.2); }
+            50% { transform: translateY(-15px); box-shadow: 0 25px 15px rgba(0,229,255,0.1); }
+            100% { transform: translateY(0px); box-shadow: 0 5px 15px rgba(0,229,255,0.2); }
+        }
+
+        @keyframes typing {
+            from { width: 0; opacity: 0; }
+            to { width: 100%; opacity: 1; }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--primary-color); }
+        }
+
+        /* Scroll Reveal Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Hero Section */
+        header {
+            text-align: center;
+            padding: 80px 0;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        header img {
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary-color);
+            margin-bottom: 30px;
+            animation: float 4s ease-in-out infinite;
+        }
+        header h1 { margin: 0; font-size: 4em; letter-spacing: -1px; }
+        
+        .typewriter-container {
+            display: inline-block;
+            overflow: hidden;
+            border-right: .15em solid var(--primary-color);
+            white-space: nowrap;
+            margin: 15px auto;
+            letter-spacing: .1em;
+            animation: 
+                typing 3.5s steps(50, end),
+                blink-caret .75s step-end infinite;
+        }
+        header p.tagline {
+            font-size: 1.25em;
+            color: var(--primary-color);
+            font-weight: 500;
+            margin: 0;
+        }
+        
+        /* Section Layouts */
+        section { padding: 80px 0; }
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--primary-color);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+        
+        /* Project Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        .card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px -15px rgba(2,12,27,0.7);
+            transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+            position: relative;
+            top: 0;
+        }
+        .project-img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:10px;
+    margin-bottom:15px;
+} 
+        .card:hover { 
+            transform: translateY(-10px); 
+            box-shadow: 0 20px 30px -15px rgba(0,229,255,0.1); 
+        }
+        .card h3 { margin-top: 0; color: #e6f1ff; font-size: 1.4em; }
+        
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: transparent;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: 25px;
+            cursor: pointer;
+        }
+        .btn:hover { background: rgba(0, 229, 255, 0.1); text-decoration: none; }
+        
+        /* Bonus Feature: AI Chatbot Assistant */
+        #chatbot-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary-color);
+            color: var(--bg-color);
+            border: none;
+            border-radius: 50%;
+            width: 65px;
+            height: 65px;
+            font-size: 28px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            z-index: 1001;
+            transition: transform 0.3s, background 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #chatbot-btn:hover { transform: scale(1.1) rotate(10deg); }
+        
+        #chatbot-window {
+            display: none;
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            width: 320px;
+            height: 450px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            z-index: 1001;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #chat-header {
+            background: var(--bg-color);
+            color: var(--primary-color);
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1em;
+            border-bottom: 1px solid rgba(0, 229, 255, 0.1);
+        }
+        #chat-body {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            font-size: 0.95em;
+        }
+        #chat-input-container {
+            display: flex;
+            border-top: 1px solid rgba(0, 229, 255, 0.1);
+            background: var(--bg-color);
+        }
+        #chat-input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: var(--text-color);
+            font-size: 1em;
+        }
+        #chat-send {
+            padding: 15px 20px;
+            background: transparent;
+            color: var(--primary-color);
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        #chat-send:hover { background: rgba(0, 229, 255, 0.1); }
+        .user-msg { text-align: right; margin-bottom: 15px; color: var(--primary-color); font-weight: 500; }
+        .bot-msg { text-align: left; margin-bottom: 15px; color: var(--text-color); background: var(--bg-color); padding: 12px; border-radius: 8px; display: inline-block; border: 1px solid rgba(0, 229, 255, 0.1); }
+        
+        /* Contact & Typography adjustments */
+        .contact-list { list-style: none; padding: 0; text-align: center; font-size: 1.2em; }
+        .contact-list li { margin: 20px 0; transition: transform 0.3s; }
+        .contact-list li:hover { transform: translateY(-3px); }
+        .contact-list i { font-weight: bold; color: #e6f1ff; }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Menu -->
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">Who I Am</a>
+        <a href="#education">Education</a>
+        <a href="#projects">Projects</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- Header Section (Professional Photo & Tagline) -->
+    <header id="home">
+        <div class="container">
+            <!-- Required Image -->
+            <img src="theekshana.jpg" alt="Professional Portrait">
+            
+            <h1>Theekshana Lakshan</h1>
+            <div class="typewriter-container">
+                <p class="tagline">Data Science Undergraduate | AI & Machine Learning Enthusiast | AI Solution Developer</p>
+            </div>
+            <br>
+            
+            <!-- Bonus Feature: Downloadable CV -->
+            <a href="resume.pdf" class="btn reveal" download>Download CV / Resume</a>
+        </div>
+    </header>
+
+    <!-- Professional Statement Section -->
+    <section id="about">
+        <div class="container reveal">
+            <h2 class="section-title">Who I Am</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto; font-size: 1.15em; line-height: 1.8;">
+                I am Theekshana Lakshan,a dedicated Data Science Undergraduate with a profound passion for building scalable Artificial Intelligence and Machine Learning solutions. I specialize in leveraging programmatic, predictive modeling, and data analytics to transform complex concepts into functional systems. Driven by curiosity and a commitment to continuous learning, I bridge the gap between abstract mathematics and real-world software applications.
+            </p>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <div class="container reveal">
+            <h2 class="section-title">Education Details</h2>
+            <div class="card" style="max-width: 700px; margin: 0 auto; text-align: center;">
+                <h3 style="color: var(--primary-color);">Bachelor of Science (Hons) in Data Science</h3>
+                <p style="font-size: 1.2em; color: #e6f1ff;"><strong>SLTC Research University</strong></p>
+                <p><em>Expected Graduation: 2029</em></p>
+                <hr style="border: 0; border-top: 1px solid rgba(0, 229, 255, 0.2); margin: 25px 0;">
+                <p style="color: #8892b0;">Relevant Coursework: Professional Practice (CCS1310), Artificial Intelligence, Machine Learning, Applied Mathematics, and Algorithms.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Details Section -->
+    <section id="projects">
+        <div class="container reveal">
+            <h2 class="section-title">Project Details</h2>
+            <div class="grid">
+                
+                <!-- Project 1 -->
+                <div class="card reveal">
+                    <img src="images/project1.png" alt="Project 1" class="project-img">
+                    <h3>Geometric Pattern Generation Engine</h3>
+                    <p>Developed a script-based rendering engine utilizing <strong>Python Turtle graphics</strong> to automatically generate complex geometric shapes and modular circular patterns using scalable, loop-based algorithmic logic.</p>
+                    <a href="https://github.com/theekshanalakshanamarasooriya" target="_blank">View Repository &rarr;</a>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="card reveal">
+                    <img src="images/project2.png" alt="Project 2" class="project-img">
+                    <h3>Logical Operator Automation Toolkit</h3>
+                    <p>Engineered and rigorously tested foundational logical operator functions (NOT, AND, OR, IFF, Implies) within a <strong>MATLAB</strong> environment, bridging mathematical theory with executable code logic.</p>
+                    <a href="https://github.com/theekshanalakshanamarasooriya" target="_blank">View Repository &rarr;</a>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="card reveal">
+                    <img src="images/project3.png" alt="Project 3" class="project-img">
+                    <h3>Evolution of Computing Archival Project</h3>
+                    <p>Designed a comprehensive, structured technical breakdown chronicling the historical progression and architectural evolution of modern computer hardware and systems.</p>
+                    <a href="https://github.com/theekshanalakshanamarasooriya" target="_blank">View Presentation &rarr;</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements">
+        <div class="container reveal">
+            <h2 class="section-title">Achievements & Certifications</h2>
+            <div class="card" style="max-width: 800px; margin: 0 auto;">
+                <ul style="line-height: 2.2; font-size: 1.1em;">
+                    <li>🏆 <strong>python Certificate</strong> - Issued by Cisco Networking Academy</li>
+                    <li>📜 <strong>Cisco Networking Basics</strong> - Issued by Cisco Networking Academy</li>
+                    <li>⭐ <strong>Introduction to AI</strong> - Issued by Cisco Networking Academy</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Details Section -->
+    <section id="contact">
+        <div class="container reveal">
+            <h2 class="section-title">Contact Details</h2>
+            <ul class="contact-list">
+                <li><i>Email:</i> <a href="mailto:theekshanalakshan2018@gmail.com">theekshanalakshan2018@gmail.com</a></li>
+                <li><i>LinkedIn:</i> <a href="https://www.linkedin.com/in/theekshana-lakshan-amarasooriya-a19724391/" target="_blank">linkedin.com/in/theekshana-lakshan-amarasooriya-a19724391/</a></li>
+                <li><i>GitHub:</i> <a href="https://github.com/theekshanalakshanamarasooriya" target="_blank">github.com/theekshanalakshanamarasooriya</a></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Bonus Feature: Interactive AI Chatbot -->
+    <button id="chatbot-btn" title="Chat with my AI Assistant">🤖</button>
+    
+    <div id="chatbot-window">
+        <div id="chat-header">Portfolio AI Assistant</div>
+        <div id="chat-body">
+            <div class="bot-msg">Hello! I am the virtual assistant for this portfolio. Do you have any questions regarding the candidate's skills, projects, or background?</div>
+        </div>
+        <div id="chat-input-container">
+            <input type="text" id="chat-input" placeholder="Type your question...">
+            <button id="chat-send">Send</button>
+        </div>
+    </div>
+
+    <!-- JavaScript for Animations and Chatbot Logic -->
+    <script>
+        // Scroll Reveal Animation Logic
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Trigger on load
+
+        // AI Chatbot Logic
+        const chatbotBtn = document.getElementById('chatbot-btn');
+        const chatbotWindow = document.getElementById('chatbot-window');
+        const chatInput = document.getElementById('chat-input');
+        const chatSend = document.getElementById('chat-send');
+        const chatBody = document.getElementById('chat-body');
+
+        // Toggle chat window open/close
+        chatbotBtn.addEventListener('click', () => {
+            chatbotWindow.style.display = chatbotWindow.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        // Chat interaction logic
+        function handleChat() {
+            const userText = chatInput.value.trim();
+            if (!userText) return;
+
+            // Render User Message
+            const userDiv = document.createElement('div');
+            userDiv.className = 'user-msg';
+            userDiv.textContent = userText;
+            chatBody.appendChild(userDiv);
+
+            // Clear text input & auto-scroll
+            chatInput.value = '';
+            chatBody.scrollTop = chatBody.scrollHeight;
+
+            // Simulated AI processing delay
+            setTimeout(() => {
+                const botDiv = document.createElement('div');
+                botDiv.className = 'bot-msg';
+                
+                const query = userText.toLowerCase();
+                
+                // Keyword-based response logic
+                if (query.includes('hire') || query.includes('contact') || query.includes('email')) {
+                    botDiv.textContent = 'You can easily connect via the Contact section! Links to GitHub and LinkedIn are provided there as well.';
+                } else if (query.includes('project') || query.includes('skills') || query.includes('language')) {
+                    botDiv.textContent = 'The core technical stack includes Python and MATLAB, heavily focusing on data analysis, algorithmic logic, and AI solutions. Check out the Projects section for specifics!';
+                } else if (query.includes('education') || query.includes('degree')) {
+                    botDiv.textContent = 'Currently pursuing a Bachelor of Science in Data Science, focusing on Machine Learning and Applied Mathematics.';
+                } else {
+                    botDiv.textContent = 'Thanks for visiting! Feel free to download the CV or check out the GitHub links for a closer look at the code.';
+                }
+                
+                chatBody.appendChild(botDiv);
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }, 700);
+        }
+
+        // Event listeners for sending messages
+        chatSend.addEventListener('click', handleChat);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleChat();
+        });
+    </script>
+</body>
+</html>
